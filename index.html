@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dienstplan MC · AA</title>
-<meta name="build-id" content="20261227-1328-dieo">
+<meta name="build-id" content="20261227-1337-mm0t">
 <meta name="theme-color" content="#1F2937">
 <meta name="apple-mobile-web-app-title" content="Dienstplan">
 <meta name="mobile-web-app-capable" content="yes">
@@ -4306,7 +4306,7 @@ o[n].sort((a,i)=>a.zeiten[0].localeCompare(i.zeiten[0])||a.emp.name.localeCompar
 "";for(let l=0;l<n;l++)s[l]===o&&(a[l]=!0)}return a}function fH(e,t){let r=e.map((o,n)=>o&&!t[n]?"o":".").join("");return In(r,o=>o==="o")}function uH(e,t,r,o,n){if(r<0)return[];let a=[];for(let i of e){
 let s=t[i.id]?.[r];if(!s)continue;let l=o.find(c=>c.employeeId===i.id&&c.from<=n&&n<=c.to);a.push({emp:i,type:s,bis:l?l.to:n})}return a}function mH(e,t,r){if(r<0)return[];let o=[];for(let n of e){let a=t[n.
 id]?.[r];if(a)for(let i of[pg,Oo]){let s=In(a,l=>l===i.char);s.length&&o.push({emp:n,art:i.label,zeiten:s})}}return o.sort((n,a)=>n.zeiten[0].localeCompare(a.zeiten[0])||n.emp.name.localeCompare(a.emp.
-name))}function pH(e,t,r){return t?`${e}: ${t}${r?` (${r} ${r===1?"Warnung":"Warnungen"})`:""}`:`${e}: keine offenen`}m();p();var P2=C(te(),1),M2="20261227-1328-dieo",hd="prod";function poe(e){let t=e.match(/<meta\s+name="build-id"\s+content="([^"]+)"/);return t?t[1]:null}async function hoe(){if(!/^https?:/.test(window.
+name))}function pH(e,t,r){return t?`${e}: ${t}${r?` (${r} ${r===1?"Warnung":"Warnungen"})`:""}`:`${e}: keine offenen`}m();p();var P2=C(te(),1),M2="20261227-1337-mm0t",hd="prod";function poe(e){let t=e.match(/<meta\s+name="build-id"\s+content="([^"]+)"/);return t?t[1]:null}async function hoe(){if(!/^https?:/.test(window.
 location.protocol))return null;try{let e=window.location.pathname+"?v="+Date.now(),t=await fetch(e,{cache:"no-store",headers:{"Cache-Control":"no-cache"}});if(!t.ok)return null;let r=poe(await t.text());
 if(r&&r!==M2)return r}catch{}return null}function hH(e=10*60*1e3){let[t,r]=(0,P2.useState)(null);return(0,P2.useEffect)(()=>{let o=!1,n=()=>void hoe().then(l=>!o&&l&&r(l)),a=()=>document.visibilityState===
 "visible"&&n(),i=setTimeout(n,60*1e3),s=setInterval(n,e);return document.addEventListener("visibilitychange",a),()=>{o=!0,clearTimeout(i),clearInterval(s),document.removeEventListener("visibilitychang\
@@ -5287,18 +5287,18 @@ b: 32 h, 5,25 Tage (R2)"},emp_16:{"3":"Excel 0, richtig 35 h (5 Tage Urlaub, R2)
 "9":"4 Tage Urlaub, 39 h z\xE4hlen (R2)"},emp_11:{"11":"gelber Kommentar bearbeitet und gel\xF6scht (erledigt 23.11.)"},emp_13:{"12":"ganze Woche Urlaub: 20 h, 2,25 Tage (R2)","20":"2,25 minus Feierta\
 g = 1,25 Tage (R2)","21":"2,25 Urlaubstage, 20 h (R2)"},emp_12:{"13":"Excel 34,5 h stimmt (2 Urlaubstage, Samstag z\xE4hlt nicht)","14":"Mo + Di frei, Di ist freier Tag: 0 h, 1 Urlaubstag"},emp_24:{"1\
 5":"4 Kranktage, sollen 4 z\xE4hlen (Stammdaten leer)"},emp_05:{"20":"ganze Woche, 1 Urlaubstag (Feiertag), 16 h (R2)","23":"ganze Woche, volle Stunden, 1 Urlaubstag"},emp_14:{"20":"4 statt 5 Urlaubst\
-age, 35 h (R2)"},emp_06:{fest:"40",festBis:"23","*":"KW 1 bis 23 immer 40 h inkl. Home-Office, die Excel-Tageszeile ist nicht der Wert (Diana 23.11., best\xE4tigt 29.11.)"},emp_07:{"22":"Excel 25 h is\
-t Excel-Fehler, richtig 15 h (Diana 24.11.)","23":"Excel 25 h ist Excel-Fehler, richtig 15 h (Diana 24.11.)"},emp_17:{"22":"2,25 statt 2 Urlaubstage","23":"3,25 Urlaubstage, 20 h"},emp_01:{"22":"Vertr\
-agsschnitt Ende KW 22 (P3)"},emp_22:{"23":"Excel stimmt mit 30,5"}};var Yoe=.26,vU=bU,tC={uebernehmen:"\xFCbernehmen",bestaetigt:"\xFCbernehmen (Diana best\xE4tigt)",ausnahme:"Ausnahme, nicht \xFCbernehmen",korrektur:"Korrektur in der Woche, erst ansehen",rechenkern:"\
-Rechenkern (P1) pr\xFCfen",regel:"\xFCbernehmen (fester Wochenwert)"};function r0(e,t){let r=vU[e],o=r?.fest!==void 0?Number(r.fest.replace(",",".")):NaN;if(!Number.isFinite(o))return null;let n=Math.
-min(Number(r.festBis??Bs),Bs),a=t-ca(2026,1)+1;return a>=1&&a<=n?o:null}function Zoe(e){let t;e.regel&&/Excel .*stimmt|passt/.test(e.kommentar)?t="bestaetigt":e.regel?t="ausnahme":e.hatKorr?t="korrekt\
-ur":e.hatAbw?t="rechenkern":t="uebernehmen";let r=t==="uebernehmen"||t==="bestaetigt",o=t==="ausnahme"||t==="rechenkern"?"abhaken":"festlegen";return{art:t,label:tC[t],vorgewaehlt:r,weg:o}}function yU(e,t){
-let r=t.bisKw??Bs,o=Hi(e),n=[];for(let a=1;a<=r;a++){let i=ca(2026,a),s=fr(i),l=No(e,i),c=Dr(e,i),d=ei(e,i),f=xi(e,i),u=jo(e,i),h=uf(e,i),x=dl(e,i),g=Xl(e,i),b=Ao(l.excelIst??{},e),y=new Date(l.monday+
-"T12:00:00");y.setDate(y.getDate()+6);let v=y.toISOString().slice(0,10);for(let w of o){if(!Yn(w,i))continue;let S=b[w.id],I=r0(w.id,i);if(!S&&I===null)continue;let N=S?Math.round(Object.values(S).reduce(
-(Z,ce)=>Z+ce,0)*100)/100:0,k=Sc(gi(w,i,c[w.id],d[w.id],f[w.id],u[w.id],h[w.id]??0,x,g[w.id]),t.fixes[s]?.[w.id]),A=I??N,B=Math.round((A-LS(k))*100)/100;if(Math.abs(B)<=Yoe)continue;let E=(c[w.id]??[]).
-join("")+Object.values(d[w.id]??{}).join(""),L=/[UKSGH]/.test(E)||Object.keys(u[w.id]??{}).length>0,P=t.korrekturen.filter(Z=>Z.employeeId===w.id&&Z.date>=l.monday&&Z.date<=v),M=`${i}:xlsist-${w.id}`,
-K=!!(t.acks[M]||t.acks[`${a}:xlsist-${w.id}`]),U=vU[w.id]??{},G=U[String(a)]??U["*"],se=G??U.hinweis??"",ne=I!==null?{art:"regel",label:tC.regel,vorgewaehlt:!0,weg:"festlegen"}:Zoe({kommentar:se,regel:!!G,
-hatAbw:L,hatKorr:P.length>0});n.push({kw:i,k:a,empId:w.id,name:w.name,excel:N,app:k.ist,ziel:A,delta:B,hatAbw:L,korrekturen:P,acked:K,kommentar:se,vorschlag:ne,ackKey:M,weekKey:s})}}return n}m();p();var hs=C(te(),1);var Ir=C(X(),1),kp=()=>Xt()?.email??"lokal",o0=e=>e.toLocaleString("de-DE",{maximumFractionDigits:2}),wp=e=>Tt(e.slice(0,10)),wU=e=>new Date(e).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-dig\
+age, 35 h (R2)"},emp_06:{fest:"40",festBis:"23","*":"KW 1 bis 23 immer 40 h inkl. Home-Office, die Excel-Tageszeile ist nicht der Wert (23.11., best\xE4tigt 29.11.)"},emp_07:{"22":"Excel 25 h ist Exce\
+l-Fehler, richtig 15 h (24.11.)","23":"Excel 25 h ist Excel-Fehler, richtig 15 h (24.11.)"},emp_17:{"22":"2,25 statt 2 Urlaubstage","23":"3,25 Urlaubstage, 20 h"},emp_01:{"22":"Vertragsschnitt Ende KW\
+ 22 (P3)"},emp_22:{"23":"Excel stimmt mit 30,5"}};var Yoe=.26,vU=bU,tC={uebernehmen:"\xFCbernehmen",bestaetigt:"\xFCbernehmen (best\xE4tigt)",ausnahme:"Ausnahme, nicht \xFCbernehmen",korrektur:"Korrektur in der Woche, erst ansehen",rechenkern:"Rechen\
+kern (P1) pr\xFCfen",regel:"\xFCbernehmen (fester Wochenwert)"};function r0(e,t){let r=vU[e],o=r?.fest!==void 0?Number(r.fest.replace(",",".")):NaN;if(!Number.isFinite(o))return null;let n=Math.min(Number(
+r.festBis??Bs),Bs),a=t-ca(2026,1)+1;return a>=1&&a<=n?o:null}function Zoe(e){let t;e.regel&&/Excel .*stimmt|passt/.test(e.kommentar)?t="bestaetigt":e.regel?t="ausnahme":e.hatKorr?t="korrektur":e.hatAbw?
+t="rechenkern":t="uebernehmen";let r=t==="uebernehmen"||t==="bestaetigt",o=t==="ausnahme"||t==="rechenkern"?"abhaken":"festlegen";return{art:t,label:tC[t],vorgewaehlt:r,weg:o}}function yU(e,t){let r=t.
+bisKw??Bs,o=Hi(e),n=[];for(let a=1;a<=r;a++){let i=ca(2026,a),s=fr(i),l=No(e,i),c=Dr(e,i),d=ei(e,i),f=xi(e,i),u=jo(e,i),h=uf(e,i),x=dl(e,i),g=Xl(e,i),b=Ao(l.excelIst??{},e),y=new Date(l.monday+"T12:00\
+:00");y.setDate(y.getDate()+6);let v=y.toISOString().slice(0,10);for(let w of o){if(!Yn(w,i))continue;let S=b[w.id],I=r0(w.id,i);if(!S&&I===null)continue;let N=S?Math.round(Object.values(S).reduce((Z,ce)=>Z+
+ce,0)*100)/100:0,k=Sc(gi(w,i,c[w.id],d[w.id],f[w.id],u[w.id],h[w.id]??0,x,g[w.id]),t.fixes[s]?.[w.id]),A=I??N,B=Math.round((A-LS(k))*100)/100;if(Math.abs(B)<=Yoe)continue;let E=(c[w.id]??[]).join("")+
+Object.values(d[w.id]??{}).join(""),L=/[UKSGH]/.test(E)||Object.keys(u[w.id]??{}).length>0,P=t.korrekturen.filter(Z=>Z.employeeId===w.id&&Z.date>=l.monday&&Z.date<=v),M=`${i}:xlsist-${w.id}`,K=!!(t.acks[M]||
+t.acks[`${a}:xlsist-${w.id}`]),U=vU[w.id]??{},G=U[String(a)]??U["*"],se=G??U.hinweis??"",ne=I!==null?{art:"regel",label:tC.regel,vorgewaehlt:!0,weg:"festlegen"}:Zoe({kommentar:se,regel:!!G,hatAbw:L,hatKorr:P.
+length>0});n.push({kw:i,k:a,empId:w.id,name:w.name,excel:N,app:k.ist,ziel:A,delta:B,hatAbw:L,korrekturen:P,acked:K,kommentar:se,vorschlag:ne,ackKey:M,weekKey:s})}}return n}m();p();var hs=C(te(),1);var Ir=C(X(),1),kp=()=>Xt()?.email??"lokal",o0=e=>e.toLocaleString("de-DE",{maximumFractionDigits:2}),wp=e=>Tt(e.slice(0,10)),wU=e=>new Date(e).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-dig\
 it"});function n0(){let[e,t]=(0,hs.useState)(0);return(0,hs.useEffect)(()=>{let r=CH(()=>t(n=>n+1)),o=n=>{(n.detail?.keys??[]).includes("jahresabschluss")&&t(i=>i+1)};return window.addEventListener("a\
 p-remote",o),()=>{r(),window.removeEventListener("ap-remote",o)}},[]),(0,hs.useEffect)(()=>{let r=NF();if(!r.length)return;let o=Math.min(...r.map(a=>Date.parse(a.bis))),n=setTimeout(()=>t(a=>a+1),Math.
 max(1e3,Math.min(3e4,o-Date.now()+500)));return()=>clearTimeout(n)},[e]),e}function kU(e){n0();let[t,r]=(0,hs.useState)([]);if((0,hs.useEffect)(()=>(p4(_H(a=>queueMicrotask(()=>r(i=>i.some(s=>s.jahr===
